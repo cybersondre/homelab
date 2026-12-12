@@ -1,0 +1,22 @@
+machine:
+  install:
+    disk: /dev/sda            # bytt til disken fra get disks
+  kubelet:
+    extraMounts:
+      - destination: /var/lib/longhorn
+        type: bind
+        source: /var/lib/longhorn
+        options: [bind, rshared, rw]
+cluster:
+  allowSchedulingOnControlPlanes: true
+  network:
+    cni:
+      name: none              # Cilium installeres etterpå
+  proxy:
+    disabled: true            # Cilium erstatter kube-proxy
+---
+apiVersion: v1alpha1
+kind: ResolverConfig
+nameservers:
+  - address: 192.168.10.1
+  - address: 1.1.1.1

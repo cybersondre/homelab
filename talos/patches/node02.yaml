@@ -1,0 +1,17 @@
+apiVersion: v1alpha1
+kind: LinkConfig
+name: enp0s31f6               # bytt til kortet fra get links
+addresses:
+  - address: 192.168.10.22/24
+routes:
+  - gateway: 192.168.10.1
+---
+apiVersion: v1alpha1
+kind: Layer2VIPConfig
+name: 192.168.10.20
+link: enp0s31f6
+---
+apiVersion: v1alpha1
+kind: HostnameConfig
+hostname: node02
+auto: off
