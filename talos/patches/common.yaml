@@ -1,19 +1,27 @@
-machine:
-  install:
-    disk: /dev/nvme0n1        # Samsung 256 GB NVMe (overstyr i nodepatchen hvis en node avviker)
-  kubelet:
-    extraMounts:
-      - destination: /var/lib/longhorn
-        type: bind
-        source: /var/lib/longhorn
-        options: [bind, rshared, rw]
-cluster:
-  allowSchedulingOnControlPlanes: true
-  network:
-    cni:
-      name: none              # Cilium installeres etterpå
-  proxy:
-    disabled: true            # Cilium erstatter kube-proxy
+# Talos 1.14: bare multi-dokumenter, ingen machine:/cluster:-felter i v1alpha1
+apiVersion: v1alpha1
+kind: UnattendedInstallConfig
+provisioning:
+  diskSelector:
+    match: disk.transport == "nvme"   # Samsung 256 GB NVMe, ikke SATA-disken
+---
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+taints:
+  $patch: delete                      # fjerner NoSchedule: workloads på control plane-nodene
+---
+apiVersion: v1alpha1
+kind: KubeProxyConfig
+enabled: false                        # Cilium erstatter kube-proxy
+---
+apiVersion: v1alpha1
+kind: KubeFlannelCNIConfig
+$patch: delete                        # ingen Flannel, Cilium installeres etterpå
+---
+apiVersion: v1alpha1
+kind: UserVolumeConfig
+name: longhorn                        # monteres på /var/mnt/longhorn (erstatter extraMounts)
+volumeType: directory
 ---
 apiVersion: v1alpha1
 kind: ResolverConfig
