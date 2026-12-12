@@ -14,4 +14,4 @@ metadata:
 spec:
   loadBalancerIPs: true
   interfaces:
-    - ^enp.*
+    - ^en(p|o).*                # enp0s31f6 på node01/02, eno1 på node03
