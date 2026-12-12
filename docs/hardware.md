@@ -4,7 +4,7 @@ Tre Lenovo ThinkCentre Tiny (M710q) med Talos v1.14.8.
 
 | Node | IP | MAC | Nettverkskort | Disk |
 |------|----|-----|---------------|------|
-| node01 | 192.168.10.21 | | | |
+| node01 | 192.168.10.21 | 6c:4b:90:87:00:e7 | enp0s31f6 | nvme0n1 – Samsung MZVLW256 256 GB (+ sda: ADATA SU750 512 GB SATA) |
 | node02 | 192.168.10.22 | | | |
 | node03 | 192.168.10.23 | | | |
 

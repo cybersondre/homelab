@@ -1,6 +1,6 @@
 machine:
   install:
-    disk: /dev/sda            # bytt til disken fra get disks
+    disk: /dev/nvme0n1        # Samsung 256 GB NVMe (overstyr i nodepatchen hvis en node avviker)
   kubelet:
     extraMounts:
       - destination: /var/lib/longhorn
