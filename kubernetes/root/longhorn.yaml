@@ -1,0 +1,34 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: longhorn
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: longhorn-system
+  sources:
+    - repoURL: https://charts.longhorn.io
+      chart: longhorn
+      targetRevision: 1.13.0
+      helm:
+        valuesObject:
+          preUpgradeChecker:
+            jobEnabled: false          # Helm-hook som ikke passer med ArgoCD
+          defaultSettings:
+            defaultDataPath: /var/mnt/longhorn   # UserVolumeConfig i Talos-patchen
+    - repoURL: https://github.com/cybersondre/homelab
+      targetRevision: main
+      path: kubernetes/infrastructure/longhorn   # privilegert namespace
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true

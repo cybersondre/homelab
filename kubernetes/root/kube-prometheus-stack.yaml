@@ -1,0 +1,39 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kube-prometheus-stack
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: monitoring
+  sources:
+    - repoURL: https://prometheus-community.github.io/helm-charts
+      chart: kube-prometheus-stack
+      targetRevision: 96.2.1
+      helm:
+        releaseName: kube-prometheus-stack
+        valuesObject:
+          kubeProxy:
+            enabled: false             # Cilium erstatter kube-proxy
+          kubeEtcd:
+            enabled: false             # Talos eksponerer ikke disse metrikkene som standard
+          kubeScheduler:
+            enabled: false
+          kubeControllerManager:
+            enabled: false
+    - repoURL: https://github.com/cybersondre/homelab
+      targetRevision: main
+      path: kubernetes/infrastructure/monitoring   # namespace + Grafana-ingress
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
