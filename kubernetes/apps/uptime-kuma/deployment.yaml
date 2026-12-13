@@ -5,6 +5,8 @@ metadata:
   namespace: default
 spec:
   replicas: 1
+  strategy:
+    type: Recreate          # RWO-volum kan bare brukes av én pod om gangen
   selector:
     matchLabels:
       app: uptime-kuma
