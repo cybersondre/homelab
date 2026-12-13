@@ -16,5 +16,5 @@ Kubernetes API (VIP): 192.168.10.20 · LoadBalancer-pool: 192.168.10.30–.49
 |-----------|---------|
 | Talos | v1.14.8 |
 | Image Factory schematic | |
-| Cilium | |
+| Cilium | 1.20.5 |
 | ArgoCD | |
